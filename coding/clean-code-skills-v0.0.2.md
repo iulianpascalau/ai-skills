@@ -73,10 +73,3 @@ This document outlines the core principles and best practices derived from Rober
 *   **Highly Testable:** Core business logic can be tested in isolation without a UI, Database, or Web Server due to the fact it solely rely on interfaces rather than concrete implementations and the tests are orchestrated using test doubles.
 *   **Independent of UI:** The user interface can be changed rapidly without impacting the rest of the system.
 *   **Independent of Database:** The database can be swapped (e.g., PostgreSQL to MongoDB) without altering the business rules.
-
----
-
-## Part 3: Golang Specific Rules
-
-1. **Returning tuples like (object, error):**  When working in Go, it is allowed for a method to return one ore more pointers and an error. Never return tuples like (nil, nil). Either the error is not nil and the object(s) is nil or vice-versa. 
-2. **Interfaces placement:** Because in Go we can define interfaces in any place, not caring muich where are the implementations, in general, we will place the interfaces in the package where are used not implementated. 
